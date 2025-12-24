@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم عواصم بلادنا العربية</title>
+    <!-- استدعاء خط عربي مميز -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --neon-green: #39ff14;
+            --gold: #FFD700;
+            --text-color: #ffffff;
+            --shadow-color: rgba(57, 255, 20, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: var(--neon-green);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px var(--shadow-color);
+        }
+
+        /* Grid Layout */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding-bottom: 50px;
+        }
+
+        /* Flip Card Container */
+        .card-container {
+            background-color: transparent;
+            height: 200px; /* Fixed height */
+            perspective: 1000px; /* Essential for 3D flip */
+            cursor: pointer;
+        }
+
+        /* The Inner Card (holds front and back) */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            border-radius: 15px;
+        }
+
+        /* Flip Action */
+        .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Common styles for Front and Back */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+
+        /* Front Side Styling */
+        .card-front {
+            background-color: var(--card-bg);
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 15px var(--shadow-color) inset;
+        }
+
+        .card-front h2 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .click-hint {
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            opacity: 0.7;
+            margin-top: 10px;
+            border: 1px solid var(--neon-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* Back Side Styling */
+        .card-back {
+            background-color: #000;
+            border: 2px solid var(--gold);
+            transform: rotateY(180deg);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-capital {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+
+        .card-info {
+            font-size: 1rem;
+            color: #ddd;
+            line-height: 1.4;
+        }
+
+        .landmark-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Animation for loading */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-container {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0; 
+        }
+
+        /* Staggered animation delays */
+        .card-container:nth-child(odd) { animation-delay: 0.1s; }
+        .card-container:nth-child(even) { animation-delay: 0.2s; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>تعلم معنا عواصم بلادنا العربية</h1>
+        <div class="subtitle">اضغط على البطاقة لتكتشف العاصمة والمعلم المميز</div>
+    </header>
+
+    <div class="container" id="cards-grid">
+        <!-- Cards will be injected here by JavaScript -->
+    </div>
+
+    <footer>
+        تم التصميم بواسطة مساعدك الذكي &copy; 2025
+    </footer>
+
+    <script>
+        // Data Source
+        const countriesData = [
+            { name: "المملكة العربية السعودية", capital: "الرياض", info: "برج المملكة والنهضة العمرانية" },
+            { name: "الإمارات العربية المتحدة", capital: "أبو ظبي", info: "جامع الشيخ زايد الكبير" },
+            { name: "جمهورية مصر العربية", capital: "القاهرة", info: "الأهرامات ونهر النيل" },
+            { name: "الكويت", capital: "الكويت", info: "أبراج الكويت وسوق المباركية" },
+            { name: "قطر", capital: "الدوحة", info: "سوق واقف ومتحف الفن الإسلامي" },
+            { name: "سلطنة عمان", capital: "مسقط", info: "جامع السلطان قابوس والطبيعة الجبلية" },
+            { name: "البحرين", capital: "المنامة", info: "باب البحرين والمركز المالي" },
+            { name: "اليمن", capital: "صنعاء", info: "صنعاء القديمة ومبانيها الطينية" },
+            { name: "فلسطين", capital: "القدس", info: "المسجد الأقصى وقبة الصخرة" },
+            { name: "الأردن", capital: "عمّان", info: "المدرج الروماني وجبل القلعة" },
+            { name: "لبنان", capital: "بيروت", info: "صخرة الروشة والحياة الثقافية" },
+            { name: "سوريا", capital: "دمشق", info: "الجامع الأموي والياسمين الدمشقي" },
+            { name: "العراق", capital: "بغداد", info: "نهر دجلة وشارع المتنبي" },
+            { name: "السودان", capital: "الخرطوم", info: "ملتقى النيلين (المقرن)" },
+            { name: "ليبيا", capital: "طرابلس", info: "السرايا الحمراء والمدينة البيضاء" },
+            { name: "تونس", capital: "تونس", info: "جامع الزيتونة ومدينة قرطاج" },
+            { name: "الجزائر", capital: "الجزائر", info: "مقام الشهيد والقصبة العتيقة" },
+            { name: "المغرب", capital: "الرباط", info: "صومعة حسان وقصبة الوداية" },
+            { name: "موريتانيا", capital: "نواكشوط", info: "شاطئ المحيط وسوق السمك" },
+            { name: "الصومال", capital: "مقديشو", info: "شاطئ الليدو والعمارة التاريخية" },
+            { name: "جيبوتي", capital: "جيبوتي", info: "ساحة مينيليك والميناء الاستراتيجي" },
+            { name: "جزر القمر", capital: "موروني", info: "الطبيعة البركانية والهدوء" }
+        ];
+
+        const grid = document.getElementById('cards-grid');
+
+        // Render Cards
+        countriesData.forEach((country, index) => {
+            const cardHTML = `
+                <div class="card-container" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h2>${country.name}</h2>
+                            <div class="click-hint">اضغط للاكتشاف</div>
+                        </div>
+                        <div class="card-back">
+                            <span class="landmark-label">العاصمة</span>
+                            <div class="card-capital">${country.capital}</div>
+                            <span class="landmark-label">أبرز معلم</span>
+                            <div class="card-info">${country.info}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += cardHTML;
+        });
+    </script>
+</body>
+</html>
